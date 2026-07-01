@@ -1,0 +1,17 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.5"}
+        org.clojure/core.async {:mvn/version "1.9.865"}}
+
+ :aliases
+ {:nrepl
+  {:extra-paths ["dev"]
+   :extra-deps {nrepl/nrepl {:mvn/version "1.1.0"}}
+   :main-opts ["-m" "nrepl.cmdline"
+               "--interactive" "false"
+               "--bind" "0.0.0.0"]}
+
+  :test
+  {:extra-paths ["test"]
+   :extra-deps {org.clojure/test.check {:mvn/version "1.1.1"}
+                lambdaisland/kaocha {:mvn/version "1.91.1392"}}
+   :main-opts ["-m" "kaocha.runner" "--reporter" "dots"]}}}
